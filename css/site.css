@@ -55,8 +55,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 @media(max-width:480px){.hero-actions .btn,.channels .btn{flex:1 1 140px}}
 
 /* HERO */
-.hero{padding:calc(var(--nav-h) + 56px) 0 72px;min-height:100svh;display:flex;align-items:center}
-.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(32px,6vw,72px);align-items:center}
+.hero{position:relative;overflow:hidden;min-height:100svh;display:flex;align-items:center;padding:calc(var(--nav-h) + 40px) clamp(20px,5.5vw,96px) 72px}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:68% 36%;z-index:0}
+.hero-scrim{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(10,12,16,.94) 0%,rgba(10,12,16,.8) 38%,rgba(10,12,16,.4) 70%,rgba(10,12,16,.2) 100%)}
+.hero-in{position:relative;z-index:2;width:100%}
 .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--warm);display:flex;align-items:center;gap:12px;margin-bottom:22px}
 .eyebrow::before{content:'';width:32px;height:1px;background:var(--warm)}
 .hero h1{font-family:var(--display);font-weight:700;letter-spacing:-.025em;line-height:.95;font-size:clamp(46px,8vw,104px)}
@@ -66,13 +68,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 26px}
 .status{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.04em}
 .status i{width:8px;height:8px;border-radius:50%;background:var(--green);flex:none}
-.hero-photo{border-radius:14px;overflow:hidden;border:1px solid var(--line-strong);aspect-ratio:4/5;background:var(--surface)}
-.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:56% 30%}
 @media(max-width:900px){
-  .hero{min-height:0;padding-top:calc(var(--nav-h) + 28px)}
-  .hero-grid{grid-template-columns:1fr}
-  .hero-photo{order:-1;aspect-ratio:16/10;max-height:300px}
-  .hero-photo img{object-position:56% 28%}
+  .hero{min-height:92svh;padding-bottom:56px}
+  .hero-bg{object-position:46% 30%}
+  .hero-scrim{background:rgba(10,12,16,.62)}
 }
 
 /* SECTIONS */
