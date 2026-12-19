@@ -163,7 +163,8 @@
   }
 
   /* ---------- SECTION SHELL ---------- */
-  .block{padding:96px 0}
+  .block{padding:84px 0}
+  #about{padding-bottom:24px}
   .sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:48px;flex-wrap:wrap}
   .sec-id{font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:.18em}
   .sec-title{font-family:var(--display);font-weight:600;font-size:clamp(26px,5vw,44px);letter-spacing:-.01em}
@@ -307,7 +308,7 @@
   @media(max-width:820px){.about-grid{grid-template-columns:1fr;gap:32px}.about-photo img{object-position:center}}
 
   /* ---------- CONTACT ---------- */
-  .contact{padding:100px 0 60px;text-align:center}
+  .contact{padding:56px 0 72px;text-align:center}
   .contact .eyebrow{justify-content:center}
   .contact .eyebrow::before{display:none}
   .contact h2{font-family:var(--display);font-weight:700;font-size:clamp(34px,7.5vw,76px);letter-spacing:-.02em;line-height:1.02;margin-bottom:28px}
@@ -381,11 +382,11 @@
   .rec-row .v a{color:var(--accent)}
 
   /* about: dancer card */
-  .dancer{display:grid;grid-template-columns:minmax(0,340px) 1fr;gap:clamp(28px,6vw,72px);align-items:center;margin-top:64px;
-    padding-top:56px;border-top:1px solid var(--line)}
-  .dancer-photo{position:relative;border-radius:10px;overflow:hidden;border:1px solid var(--line-strong);aspect-ratio:9/16;max-height:600px;background:var(--surface);
+  .dancer{display:grid;grid-template-columns:minmax(0,340px) 1fr;gap:clamp(28px,6vw,72px);align-items:center;margin-top:48px;
+    padding-top:44px;border-top:1px solid var(--line)}
+  .dancer-photo{position:relative;border-radius:10px;overflow:hidden;border:1px solid var(--line-strong);aspect-ratio:3/4;max-height:520px;background:var(--surface);
     transform:rotate(-2deg);box-shadow:0 22px 50px -30px rgba(0,0,0,.9)}
-  .dancer-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 38%}
+  .dancer-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
   .dancer-line{font-family:'Permanent Marker',cursive;font-size:clamp(34px,6.2vw,76px);line-height:1.08;letter-spacing:.01em;color:var(--text);transform:rotate(-2deg)}
   .dancer-line em{font-style:normal;color:var(--accent-2)}
   .dancer-line .tail{color:var(--accent)}
@@ -814,7 +815,7 @@
         <p>Outside the editor I am usually in a dance studio in Chicago. A lot of my product instincts came from being close to that community.</p>
       </div>
     </div>
-    <div class="dancer reveal">
+    <div class="dancer">
       <figure class="dancer-photo"><img src="images/kuthufusion.jpg" width="900" height="1600" alt="Tirumalesh pointing at the camera in a dance studio, wearing a grey sweatshirt" loading="lazy"></figure>
       <div>
         <p class="dancer-line">btw! I am a <em>KuthuFusion</em> dancer <span class="tail">;)</span></p>
@@ -856,10 +857,14 @@ function intro(){
 
 /* ===================== REVEALS + COUNTERS ===================== */
 gsap.registerPlugin(ScrollTrigger);
-document.querySelectorAll('.sec-head,.stat,.job,.proj-head,.skill,.deg,.rec-row,.about-lead,.about-body,.about-photo,.contact h2,.channels').forEach(el=>{
-  el.classList.add('reveal');
-  gsap.to(el,{opacity:1,duration:.6,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 94%'}});
-});
+const revealEls=document.querySelectorAll('.sec-head,.stat,.job,.proj-title,.skill,.deg,.rec-row,.about-lead,.about-body,.about-photo,.dancer,.contact h2,.channels');
+revealEls.forEach(el=>el.classList.add('reveal'));
+const show=el=>{el.style.transition='opacity .6s ease';el.style.opacity=1};
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){show(e.target);io.unobserve(e.target)}}),{rootMargin:'0px 0px -4% 0px',threshold:0});
+  revealEls.forEach(el=>io.observe(el));
+}else revealEls.forEach(show);
+setTimeout(()=>revealEls.forEach(el=>{if(getComputedStyle(el).opacity==='0'&&el.getBoundingClientRect().top<innerHeight)show(el)}),1500);
 document.querySelectorAll('.stat').forEach(s=>ScrollTrigger.create({trigger:s,start:'top 82%',once:true,onEnter:()=>s.classList.add('in')}));
 document.querySelectorAll('[data-count]').forEach(el=>{
   const target=parseFloat(el.dataset.count),suf=el.dataset.suffix||'',pre=el.dataset.prefix||'',dec=(target%1!==0)?1:0;
@@ -894,6 +899,7 @@ secnav.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));
 navlinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));
 addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
 addEventListener('resize',()=>{if(innerWidth>820)closeMenu()});
+addEventListener('load',()=>ScrollTrigger.refresh());
 
 /* ===================== SECTION RAIL SCROLLSPY ===================== */
 (function(){
