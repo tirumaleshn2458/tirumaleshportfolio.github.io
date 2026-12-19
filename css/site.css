@@ -17,7 +17,7 @@ ul{list-style:none}
 a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
 .skip{position:absolute;left:12px;top:-60px;z-index:400;background:var(--accent);color:#06080c;padding:10px 16px;border-radius:6px;font-family:var(--mono);font-size:13px}
 .skip:focus{top:12px}
-.shell{width:min(1140px,100% - 2*clamp(20px,4vw,40px));margin:0 auto}
+.shell{width:min(1760px,100% - 2*clamp(16px,4vw,40px));margin:0 auto}
 
 /* NAV */
 .nav{position:fixed;top:0;left:0;right:0;z-index:200;height:var(--nav-h);display:flex;align-items:center;justify-content:space-between;
@@ -110,7 +110,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 .p-idx .st.oss{color:var(--warm)}
 .p-idx .st.cs{color:var(--accent)}
 .p-name{display:block;font-family:var(--display);font-weight:600;font-size:clamp(21px,3.2vw,30px);letter-spacing:-.01em;transition:color .2s}
-.p-sum{display:block;color:var(--muted);font-size:15px;margin-top:10px;max-width:60ch}
+.p-sum{display:block;color:var(--muted);font-size:15px;margin-top:10px;max-width:90ch}
 .p-kind{display:block;font-family:var(--mono);font-size:12px;color:var(--faint);letter-spacing:.08em;text-transform:uppercase;margin-top:12px}
 .p-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .p-tags span{font-family:var(--mono);font-size:11.5px;letter-spacing:.05em;color:var(--muted);border:1px solid var(--line);padding:4px 10px;border-radius:4px}
@@ -126,8 +126,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 .cs-block{display:grid;grid-template-columns:132px 1fr;gap:24px;padding:18px 0;border-top:1px solid var(--line)}
 .cs-block:first-child{border-top:0}
 .cs-k{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);padding-top:2px}
-.cs-block p{color:var(--muted);font-size:15px;max-width:66ch}
-.cs-list{display:flex;flex-direction:column;gap:11px;max-width:70ch}
+.cs-block p{color:var(--muted);font-size:15px;max-width:none}
+.cs-list{display:flex;flex-direction:column;gap:11px;max-width:none}
 .cs-list li{position:relative;padding-left:20px;color:var(--muted);font-size:15px;line-height:1.55}
 .cs-list li::before{content:'';position:absolute;left:2px;top:.62em;width:7px;height:7px;border-right:2px solid var(--warm);border-top:2px solid var(--warm);transform:rotate(45deg) translateY(-50%)}
 .cs-list li b{color:var(--text);font-weight:500}
